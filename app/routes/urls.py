@@ -1,4 +1,4 @@
-from flask import Blueprint, current_app, jsonify, redirect, request
+from flask import Blueprint, current_app, jsonify, render_template, redirect, request
 from app.services.shortener import (
     InvalidURLError,
     ShortCodeGenerationError,
@@ -8,6 +8,11 @@ from app.services.shortener import (
 )
 
 urls_bp = Blueprint("urls", __name__)
+
+@urls_bp.route("/", methods=["GET"])
+def index():
+    """Serve the simple HTML UI for interacting with the URL shortener."""
+    return render_template("index.html")
 
 
 @urls_bp.route("/api/shorten", methods=["POST"])
